@@ -49,6 +49,14 @@ in
         tree
         glow
         sesh
+        curl
+        wget
+        rsync
+        unzip
+        zip
+        zstd
+        gnumake
+        gh
 
         # JS/TS dev tooling
         typescript
@@ -63,6 +71,7 @@ in
 
     home.sessionVariables = {
       EDITOR = "nvim";
+      PATH = "$HOME/.npm-packages/bin:$PATH";
     };
 
     home.shellAliases = {

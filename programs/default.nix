@@ -63,6 +63,11 @@ in
         };
         rerere.enabled = true;
         push.autoSetupRemote = true;
+        alias = {
+          tree = "log --graph --oneline --decorate";
+          hist = "log --graph --pretty=format:'%C(yellow)%h%Creset %ad | %s %C(green)%d%Creset %C(bold blue)[%an]%Creset' --date=short --all";
+          tree-based = ''!f() { git tree "$@" "^$(git merge-base --octopus "$@")^@"; }; f'';
+        };
       };
     };
 
@@ -191,6 +196,8 @@ in
         # prefix + o -> floating sesh palette (live sessions + zoxide dirs + tmuxinator projects).
         # Rebinds the rarely-used default rotate-pane; pane movement is handled by vim-tmux-navigator.
         bind -N "sesh palette" o display-popup -E -w 60% -h 60% "sesh connect \"$(sesh list --icons | fzf --reverse --ansi)\""
+
+        bind -N "set pane title" T command-prompt -p "Pane Title:" "select-pane -T '%%'"
       '';
     };
 
