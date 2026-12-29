@@ -47,6 +47,13 @@ modules = [ ./home.nix ] ++ inputs.core-config.exports;
 values (`home.username`, git identity, extra packages) and can override base
 values via the normal module system.
 
+To check that each generated config loads in its tool, add the base checks to
+your flake:
+
+```nix
+checks.x86_64-linux = (inputs.core-config.lib.checks pkgs).mkConfigChecks hmConfig;
+```
+
 ## Trying the base config
 
 `./test-config.sh` opens a shell in a container as the `default` user with the
