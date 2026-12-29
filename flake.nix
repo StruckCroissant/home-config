@@ -47,6 +47,12 @@
         ];
       };
 
+      # Config checks for a downstream homeManagerConfiguration:
+      # (core-config.lib.checks pkgs).mkConfigChecks hmConfig
+      lib.checks = pkgs: import ./checks.nix { inherit pkgs; };
+
+      checks.${system} = (self.lib.checks pkgs).mkConfigChecks self.homeConfigurations.default;
+
       # `nix shell .` puts the base profile's packages on PATH.
       packages.${system}.default = pkgs.buildEnv {
         name = "home-config-base";
